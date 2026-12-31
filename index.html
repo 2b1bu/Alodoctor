@@ -31,6 +31,26 @@ button,.wa{min-height:52px;border:0;border-radius:14px;background:var(--teal);co
 :focus-visible{outline:3px solid #E0A100;outline-offset:2px}
 pre{margin:0;white-space:pre-wrap;font:inherit;background:var(--paper);border-radius:12px;padding:12px}
 small{color:var(--soft);font-size:14px}
+.shots{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
+.shot{flex:0 0 86%;min-width:0;aspect-ratio:4/3;border-radius:14px;scroll-snap-align:start;object-fit:cover;background:var(--paper);border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--soft);font-weight:700}
+/* التصميم: فيديو بملء الشاشة وبطاقات شفافة */
+:root{color-scheme:dark;--ink:#fff;--soft:#D3E7E2;--paper:#071B1A;--card:rgba(4,22,21,.74);--line:rgba(255,255,255,.24);--teal:#0C8A76;--red:#C9302A}
+.clip{position:fixed;inset:0;border-radius:0;aspect-ratio:auto;z-index:-2}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(2,17,16,.55),rgba(2,17,16,.2) 35%,rgba(2,17,16,.85))}
+html{background:var(--paper)}body{background:transparent}
+main{padding-block:12px calc(100px + env(safe-area-inset-bottom,0px))}
+header{text-align:center;text-shadow:0 2px 12px #000}header h1{font-size:46px;text-align:center!important;line-height:1.1}
+.snd{position:fixed;top:auto;left:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:5;border-radius:99px}
+body.at-home #home{margin-top:max(12px,calc(100vh - 640px))}
+.tile,.card{background:var(--card);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.tile{border-radius:20px}
+.ghost,.list button{background:var(--card);color:#fff;border:1px solid var(--line)}
+input,select,textarea{color-scheme:light;background:rgba(255,255,255,.96);color:#10231F}
+pre,.shot{background:rgba(0,0,0,.3)}
+#title{text-shadow:0 2px 10px #000}
+nav{position:fixed;z-index:6;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(3,18,17,.93);border-top:1px solid var(--line)}
+nav button{background:transparent;color:#B9CFCA;font-size:14px;min-height:52px}
+nav button[aria-current=page]{background:rgba(16,161,139,.28);color:#fff}
 </style>
 <main dir="rtl" lang="ar">
 <div class="sos"><a href="tel:141"><b>141</b>الإسعاف الطبي</a><a href="tel:15"><b>15</b>الوقاية المدنية</a></div>
@@ -40,6 +60,11 @@ small{color:var(--soft);font-size:14px}
 <div class="clip" id="clip"><video id="vid"></video><button type="button" class="snd" id="snd">تشغيل الصوت</button></div>
 <div class="grid" id="home"></div>
 <div class="list" id="list" hidden></div>
+<section class="card" id="profile" hidden>
+<div class="shots" id="shots"></div>
+<h2 id="pname"></h2><div id="pinfo"></div>
+<button type="button" id="book">اطلب موعداً</button>
+</section>
 <form class="card" id="form" hidden>
 <div id="chosen" style="font-weight:800"></div>
 <label for="name">الاسم الكامل</label><input id="name" required autocomplete="name">
@@ -58,6 +83,9 @@ small{color:var(--soft);font-size:14px}
 </section>
 <small>الأسماء بين قوسين أمثلة، والمقاطع مشاهد توضيحية وليست لطاقم الخدمة.</small>
 </main>
+<nav dir="rtl" aria-label="التنقل">
+<button type="button" data-k="">الرئيسية</button><button type="button" data-k="amb">إسعاف</button><button type="button" data-k="doctor">طبيب</button><button type="button" data-k="help">المساعدة</button>
+</nav>
 <script>
 // رقم واتساب بزنس بالصيغة الدولية، مثال: 2126XXXXXXXX
 const NUMBER = "";
@@ -70,12 +98,41 @@ const S = {
   gen:    {t:'طبيب عام', f:'Généraliste', v:docs, o:abc('طبيب عام'), date:1},
   spec:   {t:'طبيب متخصص', f:'Spécialiste', v:docs, o:['القلب Cardiologie','الأطفال Pédiatrie','النساء والتوليد Gynécologie','الجلد Dermatologie','العيون Ophtalmologie','الأنف والأذن ORL','العظام Orthopédie'], pick:1, date:1},
   amb:    {t:'سيارة إسعاف', f:'Ambulance', v:amb, o:abc('إسعاف'), to:1},
-  clinic: {t:'المصحات', f:'Cliniques', v:desk, o:abc('مصحة'), date:1},
-  lab:    {t:'مختبرات التحاليل', f:'Laboratoires', v:desk, o:abc('مختبر'), date:1},
-  dial:   {t:'مراكز تصفية الدم', f:'Dialyse', v:desk, o:abc('مركز'), date:1},
-  para:   {t:'مواد شبه طبية', f:'Paramédical', v:desk, o:['كرسي متحرك','سرير طبي','قارورة أوكسجين','جهاز قياس الضغط','مادة أخرى']},
-  help:   {t:'المساعدة', f:'Assistance', v:desk, o:['المساعد(ة) أ','المساعد(ة) ب']}
+  clinic: {t:'المصحات', f:'Cliniques', v:['13636','13657'], o:abc('مصحة'), date:1},
+  lab:    {t:'مختبرات التحاليل', f:'Laboratoires', v:['13647'], o:abc('مختبر'), date:1},
+  dial:   {t:'مراكز تصفية الدم', f:'Dialyse', v:['13657'], o:abc('مركز'), date:1},
+  para:   {t:'مواد شبه طبية', f:'Paramédical', v:['13647','13636'], o:['كرسي متحرك','سرير طبي','قارورة أوكسجين','جهاز قياس الضغط','مادة أخرى']},
+  help:   {t:'المساعدة', f:'Assistance', v:['13639'], o:['المساعد(ة) أ','المساعد(ة) ب']}
 };
+// صور ومعلومات كل مقدم خدمة. المفتاح هو الاسم كما يظهر في القائمة، مثال:
+// '[مصحة أ]': {address:'...', services:'...', hours:'...', photos:['photos/c1.jpg']}
+const INFO = {};
+const SHOTS = {care:['الممرض','الأدوات'], gen:['الطبيب','العيادة'], amb:['السيارة','التجهيزات'], clinic:['الواجهة','الاستقبال','الغرف'], lab:['الواجهة','المختبر'], dial:['الواجهة','قاعة العلاج'], para:['المادة','تفاصيلها'], help:['المساعد(ة)']};
+function profile(k, name) {
+  const c = INFO[name] || {}, goods = k === 'para';
+  $('list').hidden = true;
+  $('form').hidden = $('out').hidden = true; $('profile').hidden = false;
+  $('pname').textContent = name;
+  const rows = goods ? [['الوصف', c.services], ['الثمن', c.price], ['التوصيل', c.address]]
+    : [['العنوان أو المنطقة', c.address], ['الخدمات', c.services], ['أوقات العمل', c.hours]];
+  $('pinfo').replaceChildren(...rows.map(([a, b]) => Object.assign(document.createElement('div'), {textContent: `${a}: ${b || '[قيد الإضافة]'}`})));
+  const shots = c.photos?.length
+    ? c.photos.map((src, i) => Object.assign(document.createElement('img'), {src, className:'shot', alt:`${name} ${i + 1}`}))
+    : (SHOTS[k] || SHOTS.gen).map(t => Object.assign(document.createElement('div'), {className:'shot', textContent:`صورة ${t}`}));
+  $('shots').replaceChildren(...shots);
+  $('shots').scrollLeft = 0;
+  $('book').textContent = goods ? 'اطلب المادة' : k === 'help' ? 'راسل المساعدة' : ['care','amb'].includes(k) ? 'اطلب الآن' : 'اطلب موعداً';
+  $('book').onclick = () => open(k, name);
+  scrollTo(0, 0);
+}
+function pickOption(k, o, i) {
+  if (S[k].pick) {
+    const sub = 'sp' + i;
+    S[sub] = {t:o, f:'Spécialiste', v:[...docs.slice(i % 3), ...docs.slice(0, i % 3)], o:abc('دكتور'), date:1};
+    return go(sub);
+  }
+  trail.push(k + '>'); profile(k, o);
+}
 const home = ['care','doctor','amb','clinic','lab','dial','para','help'];
 let trail = [], service = '', choice = '';
 const button = (main, sub, cls, fn) => {
@@ -86,19 +143,24 @@ const button = (main, sub, cls, fn) => {
 // الفيديو
 const v = $('vid'); let clips = desk, n = 0;
 v.muted = true; v.playsInline = true;
-function play(list, i = 0) { clips = list; n = i % list.length; v.poster = `v/${list[n]}.jpg`; v.src = `v/${list[n]}.mp4`; v.play().catch(() => {}); }
+function play(list, i = 0) { clips = list; n = i % list.length; v.poster = `v/${list[n]}.jpg`; v.src = `v/${list[n]}.mp4`; v.play().catch(e => { if (e.name !== 'NotAllowedError') return; v.muted = true; label(); v.play().catch(() => {}); }); }
+function label() { $('snd').textContent = v.muted ? 'تشغيل الصوت' : 'إيقاف الصوت'; }
 v.addEventListener('ended', () => play(clips, n + 1));
-$('snd').addEventListener('click', () => { v.muted = !v.muted; $('snd').textContent = v.muted ? 'تشغيل الصوت' : 'إيقاف الصوت'; v.play().catch(() => {}); });
+document.body.append($('snd')); // خارج طبقة الخلفية حتى يبقى قابلاً للضغط
+$('snd').addEventListener('click', () => { v.muted = !v.muted; label(); v.play().catch(() => {}); });
 function show() {
+  $('profile').hidden = true; $('clip').hidden = false;
   const k = trail[trail.length - 1], s = S[k];
-  $('home').hidden = !!k; $('back').hidden = $('title').hidden = !k;
+  $('home').hidden = !!k;
+  document.body.classList.toggle('at-home', !k);
+  document.querySelectorAll('nav button').forEach(b => b.dataset.k === (trail[0] || '') ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current')); $('back').hidden = $('title').hidden = !k;
   $('form').hidden = $('out').hidden = true;
   $('list').hidden = !k; $('list').replaceChildren();
   play(s ? s.v : desk);
   if (!s) return;
   $('title').textContent = s.t;
   if (s.sub) s.sub.forEach(x => $('list').append(button(S[x].t, S[x].f, '', () => go(x))));
-  else s.o.forEach(o => $('list').append(button(o, '', '', () => open(k, o))));
+  else s.o.forEach((o, i) => $('list').append(button(o, '', '', () => pickOption(k, o, i))));
 }
 function go(k) { trail.push(k); show(); scrollTo(0, 0); }
 function open(k, o) {
@@ -135,6 +197,7 @@ $('form').addEventListener('submit', e => {
 });
 $('form').addEventListener('input', () => $('out').hidden = true);
 $('back').addEventListener('click', () => { trail.pop(); show(); });
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => { trail = b.dataset.k ? [b.dataset.k] : []; show(); scrollTo(0, 0); }));
 home.forEach(k => $('home').append(button(S[k].t, S[k].f, 'tile', () => go(k))));
 show();
 </script>
