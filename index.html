@@ -1,172 +1,140 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
+<html lang="ar">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#071b1a">
-<title>نجدة | الخدمات الصحية</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<title>Allo Docteur</title>
+<meta name="claude:search" content="منصة Allo Docteur بالعربية والفرنسية: علاج منزلي، أطباء، إسعاف، مصحات، مختبرات، تصفية الدم، مواد شبه طبية ومساعدة. كل طلب يصبح رسالة واتساب مفصلة.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
 <style>
-:root{color-scheme:dark;--teal:#10a18b;--red:#d83c35;--glass:rgba(4,22,21,.76);--line:rgba(255,255,255,.2);--nav-h:76px}
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{font-family:Tajawal,system-ui,sans-serif;background:#071b1a;color:#fff}
-button,input,select{font:inherit}
+:root{color-scheme:light;--ink:#10231F;--soft:#4A5C58;--paper:#F4F7F6;--card:#fff;--teal:#0B6B5D;--red:#B3261E;--line:#C9D8D4}
 [hidden]{display:none!important}
-#slides{height:100dvh;width:100%;display:flex;direction:ltr;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:none}
-#slides::-webkit-scrollbar{display:none}
-.screen{position:relative;flex:0 0 100%;width:100%;height:100dvh;min-width:0;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;direction:rtl;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(var(--nav-h) + env(safe-area-inset-bottom) + 24px);display:flex;align-items:flex-end;justify-content:center;isolation:isolate}
-.bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;background:#102b28}
-.screen:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,17,16,.22),rgba(2,17,16,.45) 40%,rgba(2,17,16,.88));z-index:-1;pointer-events:none}
-.screen.home:before{background:linear-gradient(180deg,rgba(2,17,16,.25),rgba(2,17,16,.72))}
-.content{width:min(100%,520px);margin:auto;display:flex;flex-direction:column;gap:14px}
-.brand{font-size:clamp(46px,12vw,72px);font-weight:800;line-height:1;margin:0;letter-spacing:-1px}
-.kicker{font-size:15px;color:#d3e7e2;margin:0}
-h2{font-size:clamp(25px,7vw,34px);line-height:1.2;margin:0;font-weight:800}
-h3{font-size:20px;margin:0}
-p{margin:0;line-height:1.65}
-.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:18px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 38px rgba(0,0,0,.18)}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sos{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;min-height:86px;border-radius:18px;background:var(--red);color:white;text-decoration:none;font-weight:700}
-.sos strong{font-size:34px;line-height:1}
-.primary{border:0;border-radius:15px;min-height:54px;padding:12px 16px;background:var(--teal);color:white;font-weight:800;font-size:18px;cursor:pointer}
-.secondary{border:1px solid rgba(255,255,255,.35);border-radius:14px;min-height:48px;padding:10px 14px;background:rgba(255,255,255,.1);color:white;font-weight:700;cursor:pointer}
-.field{display:flex;flex-direction:column;gap:6px}
-label{font-weight:700;font-size:15px}
-input,select{width:100%;min-height:49px;border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:0 12px;background:rgba(255,255,255,.96);color:#10231f;outline:none}
-input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
-.form{display:flex;flex-direction:column;gap:11px}
-.note{font-size:13px;color:#e1eeeb}
-.badge{display:inline-flex;align-items:center;width:max-content;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:6px 11px;background:rgba(0,0,0,.22);font-size:13px;color:#eaf6f3}
-.result{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.6;background:rgba(0,0,0,.25);border-radius:12px;padding:12px}
-#bottom-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;min-height:calc(var(--nav-h) + env(safe-area-inset-bottom));padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:rgba(3,18,17,.92);border-top:1px solid rgba(255,255,255,.15);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.nav-btn{border:0;border-radius:13px;background:transparent;color:#b9cfca;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:700;cursor:pointer}
-.nav-btn .ico{font-size:21px;line-height:1.1}
-.nav-btn[aria-current=page]{background:rgba(16,161,139,.2);color:#fff}
-@media(min-width:700px){.screen{padding-inline:32px}.content{max-width:560px}.glass{padding:22px}}
-@media(prefers-reduced-motion:reduce){#slides{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;font-size:16px;line-height:1.5}
+main{max-width:460px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 32px;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:30px}h2{margin:0;font-size:22px}
+.clip{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#10231F}
+video{display:block;width:100%;height:100%;object-fit:cover}
+.snd{position:absolute;top:10px;left:10px;min-height:44px;padding:0 14px;font-size:14px;background:rgba(16,35,31,.75)}
+.sos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sos a{background:var(--red);color:#fff;text-decoration:none;border-radius:16px;text-align:center;padding:8px;font-weight:700}
+.sos b{display:block;font-size:28px;line-height:1.1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);color:var(--ink);border:2px solid var(--line);min-height:84px}
+.tile span{display:block;font-size:14px;font-weight:500;color:var(--soft)}
+.list{display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+label{font-weight:700}
+input,select,textarea{width:100%;box-sizing:border-box;min-height:50px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:#fff;color:var(--ink)}
+button,.wa{min-height:52px;border:0;border-radius:14px;background:var(--teal);color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer}
+.ghost,.list button{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+.wa{display:flex;align-items:center;justify-content:center;text-decoration:none}
+:focus-visible{outline:3px solid #E0A100;outline-offset:2px}
+pre{margin:0;white-space:pre-wrap;font:inherit;background:var(--paper);border-radius:12px;padding:12px}
+small{color:var(--soft);font-size:14px}
 </style>
-</head>
-<body>
-<div id="slides" aria-label="صفحات نجدة">
-<section class="screen home" data-page="home">
-<video class="bg-video" src="v/13639.mp4" poster="v/13639.jpg" autoplay muted loop playsinline preload="metadata"></video>
-<div class="content">
-<span class="badge">خدمات صحية عند الحاجة</span>
-<div class="glass"><h1 class="brand">نجدة</h1><p class="kicker">ممرض، أطباء، أو سيارة إسعاف — خدماتك الصحية في مكان واحد.</p></div>
-<div class="glass"><h2>حالة خطيرة؟ اتصل فوراً</h2><p class="note">لا تنتظر تعبئة أي طلب في الحالات الطارئة.</p>
-<div class="actions"><a class="sos" href="tel:141"><strong>141</strong><span>الإسعاف الطبي</span></a><a class="sos" href="tel:15"><strong>15</strong><span>الوقاية المدنية</span></a></div></div>
-<button class="primary" type="button" data-go="doctors">استكشف الخدمات ←</button>
-</div></section>
-
-<section class="screen" data-page="doctors">
-<video class="bg-video" src="v/13646.mp4" poster="v/13646.jpg" autoplay muted loop playsinline preload="metadata"></video>
-<div class="content"><span class="badge">دليل الرعاية الصحية</span>
-<div class="glass"><h2>الأطباء والمصحات</h2><p>اكتشف الأطباء والمصحات والخدمات الطبية المتاحة بالقرب منك.</p><p class="note">الدليل قيد الإعداد وسيتم تحديثه عند توفر بيانات مقدمي الخدمات.</p></div>
-<button class="primary" type="button" data-go="nurses">طلب ممرض ←</button></div></section>
-
-<section class="screen" data-page="nurses">
-<video class="bg-video" src="v/13642.mp4" poster="v/13642.jpg" autoplay muted loop playsinline preload="metadata"></video>
-<div class="content"><span class="badge">خدمة التمريض المنزلي</span>
-<div class="glass"><h2>اطلب ممرضاً</h2><p class="note">املأ البيانات التالية لتجهيز طلبك. لن يتم إرساله تلقائياً.</p>
-<form class="form" id="nurse-form">
-<div class="field"><label for="n-service">الخدمة</label><select id="n-service"><option>حقنة</option><option>تضميد جرح</option><option>قياس الضغط والسكر</option><option>رعاية مسن</option></select></div>
-<div class="field"><label for="n-time">متى؟</label><select id="n-time"><option>في أقرب وقت</option><option>اليوم مساءً</option><option>غداً صباحاً</option></select></div>
-<div class="field"><label for="n-area">الحي والمدينة</label><input id="n-area" required autocomplete="address-level2" placeholder="مثال: حي السلام، أكادير"></div>
-<div class="field"><label for="n-phone">رقم هاتفك</label><input id="n-phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="رقم للتواصل"></div>
-<button class="primary" type="submit">جهّز طلب الممرض</button></form></div>
-<div class="glass" id="nurse-result" hidden aria-live="polite"><h3>طلبك جاهز</h3><div class="result" id="nurse-message"></div><button class="secondary copy-btn" type="button" data-copy="nurse-message">نسخ الطلب</button></div>
-</div></section>
-
-<section class="screen" data-page="ambulance">
-<video class="bg-video" src="v/13640.mp4" poster="v/13640.jpg" autoplay muted loop playsinline preload="metadata"></video>
-<div class="content"><span class="badge">خدمة النقل الصحي</span>
-<div class="glass"><h2>اطلب سيارة إسعاف</h2><p class="note">هذه الخدمة للنقل غير المستعجل فقط. في الحالات الخطيرة اتصل فوراً بـ 141 أو 15.</p>
-<form class="form" id="ambulance-form">
-<div class="field"><label for="a-service">نوع النقل</label><select id="a-service"><option>نقل إلى مصحة أو مستشفى</option><option>الرجوع إلى المنزل</option><option>نقل لإجراء فحص</option></select></div>
-<div class="field"><label for="a-time">متى؟</label><select id="a-time"><option>في أقرب وقت</option><option>اليوم مساءً</option><option>غداً صباحاً</option></select></div>
-<div class="field"><label for="a-from">من أين؟ (الحي والمدينة)</label><input id="a-from" required autocomplete="street-address" placeholder="مكان الانطلاق"></div>
-<div class="field"><label for="a-to">إلى أين؟</label><input id="a-to" required placeholder="المصحة أو الوجهة"></div>
-<div class="field"><label for="a-phone">رقم هاتفك</label><input id="a-phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="رقم للتواصل"></div>
-<button class="primary" type="submit">جهّز طلب النقل</button></form></div>
-<div class="glass" id="ambulance-result" hidden aria-live="polite"><h3>طلبك جاهز</h3><div class="result" id="ambulance-message"></div><button class="secondary copy-btn" type="button" data-copy="ambulance-message">نسخ الطلب</button></div>
-</div></section>
-</div>
-
-<nav id="bottom-nav" aria-label="التنقل الرئيسي">
-<button class="nav-btn" type="button" data-go="home" aria-current="page"><span class="ico">⌂</span><span>الرئيسية</span></button>
-<button class="nav-btn" type="button" data-go="doctors"><span class="ico">✚</span><span>الأطباء</span></button>
-<button class="nav-btn" type="button" data-go="nurses"><span class="ico">＋</span><span>الممرضون</span></button>
-<button class="nav-btn" type="button" data-go="ambulance"><span class="ico">🚑</span><span>الإسعاف</span></button>
-</nav>
-
+<main dir="rtl" lang="ar">
+<div class="sos"><a href="tel:141"><b>141</b>الإسعاف الطبي</a><a href="tel:15"><b>15</b>الوقاية المدنية</a></div>
+<header><h1 dir="ltr" style="text-align:right">Allo Docteur</h1><small>خدمات الصحة في مكان واحد</small></header>
+<button type="button" class="ghost" id="back" hidden>رجوع</button>
+<h2 id="title" hidden></h2>
+<div class="clip" id="clip"><video id="vid"></video><button type="button" class="snd" id="snd">تشغيل الصوت</button></div>
+<div class="grid" id="home"></div>
+<div class="list" id="list" hidden></div>
+<form class="card" id="form" hidden>
+<div id="chosen" style="font-weight:800"></div>
+<label for="name">الاسم الكامل</label><input id="name" required autocomplete="name">
+<label for="phone">رقم الهاتف</label><input id="phone" type="tel" required autocomplete="tel">
+<label for="place">الحي والمدينة</label><input id="place" required>
+<button type="button" class="ghost" id="gps">أضف موقعي على الخريطة</button>
+<label for="to" id="tol">إلى أين؟</label><input id="to">
+<label for="date" id="datel">تاريخ الموعد المطلوب</label><input id="date" type="date">
+<label for="note" id="notel">تفاصيل الطلب</label><textarea id="note" rows="3"></textarea>
+<button type="submit">جهّز الرسالة</button>
+</form>
+<section class="card" id="out" hidden aria-live="polite">
+<h2>راجع الرسالة ثم أرسلها</h2><pre id="msg"></pre>
+<a class="wa" id="wa" target="_blank" rel="noopener">إرسال عبر واتساب</a>
+<small>الطلب لا يصل حتى تضغط «إرسال» داخل واتساب. الموعد غير مؤكد حتى يصلك الرد.</small>
+</section>
+<small>الأسماء بين قوسين أمثلة، والمقاطع مشاهد توضيحية وليست لطاقم الخدمة.</small>
+</main>
 <script>
-const slider=document.getElementById('slides');
-const pages=[...document.querySelectorAll('.screen')];
-const navButtons=[...document.querySelectorAll('.nav-btn')];
-const pageNames=pages.map(p=>p.dataset.page);
-function goTo(name){
- const index=pageNames.indexOf(name);
- if(index<0)return;
- slider.scrollTo({left:pages[index].offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+// رقم واتساب بزنس بالصيغة الدولية، مثال: 2126XXXXXXXX
+const NUMBER = "";
+const $ = id => document.getElementById(id);
+const abc = (w, n = 3) => ['أ','ب','ج','د'].slice(0, n).map(x => `[${w} ${x}]`);
+const nurses = ['13642','13643'], amb = ['13640','13641'], docs = ['13644','13645','13646'], desk = ['13639','13636','13647','13657'];
+const S = {
+  care:   {t:'علاج في المنزل', f:'Soins à domicile', v:nurses, o:abc('ممرض',4)},
+  doctor: {t:'طبيب', f:'Médecin', v:docs, sub:['gen','spec']},
+  gen:    {t:'طبيب عام', f:'Généraliste', v:docs, o:abc('طبيب عام'), date:1},
+  spec:   {t:'طبيب متخصص', f:'Spécialiste', v:docs, o:['القلب Cardiologie','الأطفال Pédiatrie','النساء والتوليد Gynécologie','الجلد Dermatologie','العيون Ophtalmologie','الأنف والأذن ORL','العظام Orthopédie'], pick:1, date:1},
+  amb:    {t:'سيارة إسعاف', f:'Ambulance', v:amb, o:abc('إسعاف'), to:1},
+  clinic: {t:'المصحات', f:'Cliniques', v:desk, o:abc('مصحة'), date:1},
+  lab:    {t:'مختبرات التحاليل', f:'Laboratoires', v:desk, o:abc('مختبر'), date:1},
+  dial:   {t:'مراكز تصفية الدم', f:'Dialyse', v:desk, o:abc('مركز'), date:1},
+  para:   {t:'مواد شبه طبية', f:'Paramédical', v:desk, o:['كرسي متحرك','سرير طبي','قارورة أوكسجين','جهاز قياس الضغط','مادة أخرى']},
+  help:   {t:'المساعدة', f:'Assistance', v:desk, o:['المساعد(ة) أ','المساعد(ة) ب']}
+};
+const home = ['care','doctor','amb','clinic','lab','dial','para','help'];
+let trail = [], service = '', choice = '';
+const button = (main, sub, cls, fn) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = main;
+  if (sub) { const s = document.createElement('span'); s.textContent = sub; b.append(s); }
+  b.addEventListener('click', fn); return b;
+};
+// الفيديو
+const v = $('vid'); let clips = desk, n = 0;
+v.muted = true; v.playsInline = true;
+function play(list, i = 0) { clips = list; n = i % list.length; v.poster = `v/${list[n]}.jpg`; v.src = `v/${list[n]}.mp4`; v.play().catch(() => {}); }
+v.addEventListener('ended', () => play(clips, n + 1));
+$('snd').addEventListener('click', () => { v.muted = !v.muted; $('snd').textContent = v.muted ? 'تشغيل الصوت' : 'إيقاف الصوت'; v.play().catch(() => {}); });
+function show() {
+  const k = trail[trail.length - 1], s = S[k];
+  $('home').hidden = !!k; $('back').hidden = $('title').hidden = !k;
+  $('form').hidden = $('out').hidden = true;
+  $('list').hidden = !k; $('list').replaceChildren();
+  play(s ? s.v : desk);
+  if (!s) return;
+  $('title').textContent = s.t;
+  if (s.sub) s.sub.forEach(x => $('list').append(button(S[x].t, S[x].f, '', () => go(x))));
+  else s.o.forEach(o => $('list').append(button(o, '', '', () => open(k, o))));
 }
-document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>goTo(button.dataset.go)));
-let scrollTick=false;
-slider.addEventListener('scroll',()=>{
- if(scrollTick)return;
- scrollTick=true;
- requestAnimationFrame(()=>{
-  const index=Math.max(0,Math.min(pages.length-1,Math.round(slider.scrollLeft/slider.clientWidth)));
-  navButtons.forEach(button=>{
-   if(button.dataset.go===pageNames[index])button.setAttribute('aria-current','page');
-   else button.removeAttribute('aria-current');
-  });
-  scrollTick=false;
- });
-},{passive:true});
-
-// شغّل فيديو الصفحة الظاهرة فقط لتقليل استهلاك البيانات والبطارية.
-const videoObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
- const video=entry.target;
- if(entry.isIntersecting&&entry.intersectionRatio>.55)video.play().catch(()=>{});
- else video.pause();
-}),{root:slider,threshold:[.1,.55,.8]});
-document.querySelectorAll('.bg-video').forEach(video=>{
- video.muted=true;video.playsInline=true;videoObserver.observe(video);
- video.play().catch(()=>{});
+function go(k) { trail.push(k); show(); scrollTo(0, 0); }
+function open(k, o) {
+  const s = S[k]; service = k; choice = o;
+  $('form').hidden = false; $('out').hidden = true;
+  $('chosen').textContent = `${s.t}: ${o}`;
+  $('to').hidden = $('tol').hidden = !s.to; $('to').required = !!s.to;
+  $('date').hidden = $('datel').hidden = !s.date;
+  $('to').value = $('date').value = $('note').value = '';
+  $('notel').textContent = k === 'care' ? 'العلاج المطلوب (حقنة، تضميد...)' : 'تفاصيل الطلب';
+  $('form').scrollIntoView({block:'start'});
+}
+let map = '';
+$('gps').addEventListener('click', () => {
+  const fail = () => $('gps').textContent = 'تعذر تحديد الموقع، اكتب العنوان';
+  if (!navigator.geolocation) return fail();
+  $('gps').textContent = 'جارٍ تحديد الموقع...';
+  navigator.geolocation.getCurrentPosition(p => {
+    map = `https://maps.google.com/?q=${p.coords.latitude},${p.coords.longitude}`;
+    $('gps').textContent = 'تمت إضافة موقعك';
+  }, fail, {timeout: 10000});
 });
-
-function prepareRequest(formId,resultId,messageId,buildMessage){
- const form=document.getElementById(formId);
- form.addEventListener('submit',event=>{
-  event.preventDefault();
-  if(!form.reportValidity())return;
-  document.getElementById(messageId).textContent=buildMessage();
-  document.getElementById(resultId).hidden=false;
- });
-}
-prepareRequest('nurse-form','nurse-result','nurse-message',()=>
- 'طلب ممرض\\nالخدمة: '+document.getElementById('n-service').value+
- '\\nالوقت: '+document.getElementById('n-time').value+
- '\\nالمكان: '+document.getElementById('n-area').value+
- '\\nالهاتف: '+document.getElementById('n-phone').value);
-prepareRequest('ambulance-form','ambulance-result','ambulance-message',()=>
- 'طلب نقل صحي غير مستعجل\\nنوع النقل: '+document.getElementById('a-service').value+
- '\\nالوقت: '+document.getElementById('a-time').value+
- '\\nمن: '+document.getElementById('a-from').value+
- '\\nإلى: '+document.getElementById('a-to').value+
- '\\nالهاتف: '+document.getElementById('a-phone').value);
-document.querySelectorAll('.copy-btn').forEach(button=>button.addEventListener('click',async()=>{
- const text=document.getElementById(button.dataset.copy).textContent;
- try{await navigator.clipboard.writeText(text);button.textContent='تم النسخ ✓';}
- catch{
-  const range=document.createRange();range.selectNodeContents(document.getElementById(button.dataset.copy));
-  const selection=getSelection();selection.removeAllRanges();selection.addRange(range);
-  button.textContent='تم تحديد النص — انسخه';
- }
-}));
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const s = S[service];
+  const m = [`طلب جديد من Allo Docteur`, `القسم: ${s.t} (${s.f})`, `الاختيار: ${choice}`,
+    `الاسم: ${$('name').value}`, `الهاتف: ${$('phone').value}`, `المكان: ${$('place').value}`,
+    map && `الخريطة: ${map}`, s.to && `إلى: ${$('to').value}`,
+    s.date && $('date').value && `الموعد المطلوب: ${$('date').value}`,
+    $('note').value && `التفاصيل: ${$('note').value}`].filter(Boolean).join('\n');
+  $('msg').textContent = m;
+  $('wa').href = `https://wa.me/${NUMBER}?text=${encodeURIComponent(m)}`;
+  $('out').hidden = false; $('out').scrollIntoView({block:'nearest'});
+});
+$('form').addEventListener('input', () => $('out').hidden = true);
+$('back').addEventListener('click', () => { trail.pop(); show(); });
+home.forEach(k => $('home').append(button(S[k].t, S[k].f, 'tile', () => go(k))));
+show();
 </script>
-</body>
-</html>
