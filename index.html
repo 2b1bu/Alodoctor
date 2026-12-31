@@ -2,8 +2,8 @@
 <html lang="ar">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Allo Docteur</title>
-<meta name="claude:search" content="منصة Allo Docteur بالعربية والفرنسية: علاج منزلي، أطباء، إسعاف، مصحات، مختبرات، تصفية الدم، مواد شبه طبية ومساعدة. كل طلب يصبح رسالة واتساب مفصلة.">
+<title>Alodoctor</title>
+<meta name="claude:search" content="منصة Alodoctor بالعربية والفرنسية: علاج منزلي، أطباء، إسعاف، مصحات، مختبرات، تصفية الدم، مواد شبه طبية ومساعدة. كل طلب يصبح رسالة واتساب مفصلة.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
 <style>
@@ -54,7 +54,7 @@ nav button[aria-current=page]{background:rgba(16,161,139,.28);color:#fff}
 </style>
 <main dir="rtl" lang="ar">
 <div class="sos"><a href="tel:141"><b>141</b>الإسعاف الطبي</a><a href="tel:15"><b>15</b>الوقاية المدنية</a></div>
-<header><h1 dir="ltr" style="text-align:right">Allo Docteur</h1><small>خدمات الصحة في مكان واحد</small></header>
+<header><h1 dir="ltr" style="text-align:right">Alodoctor</h1><small>خدمات الصحة في مكان واحد</small></header>
 <button type="button" class="ghost" id="back" hidden>رجوع</button>
 <h2 id="title" hidden></h2>
 <div class="clip" id="clip"><video id="vid"></video><button type="button" class="snd" id="snd">تشغيل الصوت</button></div>
@@ -186,7 +186,7 @@ $('gps').addEventListener('click', () => {
 $('form').addEventListener('submit', e => {
   e.preventDefault();
   const s = S[service];
-  const m = [`طلب جديد من Allo Docteur`, `القسم: ${s.t} (${s.f})`, `الاختيار: ${choice}`,
+  const m = [`طلب جديد من Alodoctor`, `القسم: ${s.t} (${s.f})`, `الاختيار: ${choice}`,
     `الاسم: ${$('name').value}`, `الهاتف: ${$('phone').value}`, `المكان: ${$('place').value}`,
     map && `الخريطة: ${map}`, s.to && `إلى: ${$('to').value}`,
     s.date && $('date').value && `الموعد المطلوب: ${$('date').value}`,
