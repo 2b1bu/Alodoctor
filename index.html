@@ -124,6 +124,7 @@ sample|أين أخذ العينة؟|فين ناخدو العينة؟|Prélèveme
 atlab|في المختبر|ف اللابو|Au laboratoire|At the lab|En el laboratorio|Im Labor|In laboratorio|In het lab|W laboratorium
 sessions|عدد الحصص في الأسبوع|شحال من حصة ف السيمانة|Séances par semaine|Sessions per week|Sesiones por semana|Sitzungen pro Woche|Sedute a settimana|Sessies per week|Dializy w tygodniu
 transport|هل تحتاج إلى النقل؟|واش محتاج الترانسبور؟|Besoin de transport ?|Need transport?|¿Necesita transporte?|Transport nötig?|Serve il trasporto?|Vervoer nodig?|Potrzebny transport?
+otherwhat|حدد شنو بغيتي|كتب شنو بغيتي|Précisez|Please specify|Especifique|Bitte angeben|Specificare|Geef aan|Proszę określić
 items|اختر المواد|ختار شنو بغيتي|Choisissez les articles|Choose items|Elija los artículos|Artikel wählen|Scelga gli articoli|Kies artikelen|Wybierz produkty
 wheel|كرسي متحرك|كروسة|Fauteuil roulant|Wheelchair|Silla de ruedas|Rollstuhl|Sedia a rotelle|Rolstoel|Wózek inwalidzki
 crutch|عكازات|العكاكز|Béquilles|Crutches|Muletas|Krücken|Stampelle|Krukken|Kule
@@ -199,7 +200,12 @@ function group([key, type, options]) {
   const box = el('fieldset', {}, el('legend', {textContent: t(key)}));
   const chips = el('div', {className: 'chips'});
   options.forEach(o => chips.append(el('label', {}, el('input', {type: type === 'one' ? 'radio' : 'checkbox', name: key, value: o, required: type === 'one'}), opt(o))));
-  box.append(chips); return box;
+  box.append(chips);
+  if (options.includes('other')) {
+    const x = field('otherwhat', key + '_other', {maxLength: 120}); x.hidden = true; box.append(x);
+    box.addEventListener('change', () => x.hidden = !box.querySelector('[value=other]').checked);
+  }
+  return box;
 }
 const field = (key, id, props = {}, tag = 'input') => el('label', {}, t(key), el(tag, {id, ...props}));
 function gpsButton() {
@@ -254,6 +260,7 @@ function show(next, keepVideo) {
 }
 // الرسالة تصل بالفرنسية دائماً مع ذكر لغة الزبون
 const fr = o => T[o] ? t(o, 'fr') : o;
+const SHORT = {items: 'Articles'};
 const val = id => ($(id)?.value || '').trim();
 $('form').addEventListener('submit', e => {
   e.preventDefault();
@@ -269,7 +276,7 @@ $('form').addEventListener('submit', e => {
     lines = ['INSCRIPTION PROFESSIONNEL (à vérifier)', `Métier: ${t(val('job'), 'fr')}`, `Nom: ${val('name')}`, `Téléphone (PRIVÉ): ${val('phone')}`, `Ville: ${val('place')}`, `Présentation: ${val('note')}`, '', 'Après vérification, copier cette ligne dans providers.txt:', [val('job'), clean(val('name')), clean(val('place')), clean(val('note'))].join(' | ')];
   } else {
     lines = [`DEMANDE Alodoctor: ${t(view, 'fr')}`];
-    Q[view].forEach(([key]) => { const a = [...$('form').querySelectorAll(`[name=${key}]:checked`)].map(i => fr(i.value)); if (a.length) lines.push(`${t(key, 'fr').replace(/\s*\?$/, '')}: ${a.join(', ')}`); });
+    Q[view].forEach(([key]) => { const a = [...$('form').querySelectorAll(`[name=${key}]:checked`)].map(i => { const x = i.value === 'other' && val(key + '_other'); return x ? `${fr(i.value)} (${x})` : fr(i.value); }); if (a.length) lines.push(`${SHORT[key] || t(key, 'fr').replace(/\s*\?$/, '')}: ${a.join(', ')}`); });
     const when = $('form').querySelector('[name=when]:checked')?.value;
     if (when === 'later' && val('date')) lines.push(`Date: ${val('date').replace('T', ' ')}`);
     if (val('pro')) lines.push(`Professionnel souhaité: ${val('pro')}`);
